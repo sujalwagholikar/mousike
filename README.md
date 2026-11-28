@@ -2,8 +2,10 @@
 <img src="assets/mousike-logo.png" width="100" alt="Mousiké logo" />
 <h1>Mousiké</h1>
 <p><strong>Sound In motion.</strong> Your music. Your rhythm. Your space.</p>
+
 <p>Windows desktop · Native Android · Responsive showcase website</p>
 <p><a href="downloads/Mousike-3.6.0-Windows-x64-Setup.exe">Download Windows EXE</a> · <a href="downloads/Mousike-3.5.1-arm64.apk">Download Android APK</a> · <a href="index.html">Explore the website</a></p>
+Visit https://sujalwagholikar.github.io/mousike/ for more information
 </div>
 
 ## A closer look — Windows
