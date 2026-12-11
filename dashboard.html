@@ -18,7 +18,6 @@
       --subtle: #8b908a;
       --line: #e2e2dc;
       --coral: #f16f5e;
-      --coral-dark: #d95648;
       --green: #1f8a5b;
       --green-soft: #e6f5ee;
       --amber: #b26a1d;
@@ -45,7 +44,6 @@
       margin: 0 auto;
       padding: 28px 0 64px;
     }
-    /* Header */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -54,13 +52,9 @@
       gap: 16px;
       padding-bottom: 22px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-dot {
       width: 34px;
       height: 34px;
@@ -75,12 +69,7 @@
     }
     .brand h1 { font-size: 20px; font-weight: 800; }
     .brand p { margin: 0; font-size: 12px; color: var(--muted); }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -93,16 +82,8 @@
       font-weight: 600;
       color: var(--ink);
     }
-    .pill.live {
-      background: var(--green-soft);
-      border-color: #bfe4d3;
-      color: var(--green);
-    }
-    .pill.warn {
-      background: var(--amber-soft);
-      border-color: #f0d7b5;
-      color: var(--amber);
-    }
+    .pill.live { background: var(--green-soft); border-color: #bfe4d3; color: var(--green); }
+    .pill.warn { background: var(--amber-soft); border-color: #f0d7b5; color: var(--amber); }
     .pulse {
       width: 8px;
       height: 8px;
@@ -126,14 +107,19 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .btn:hover { background: var(--surface-muted); border-color: #cfcfc7; }
-    .btn-dark {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
+    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
     .btn-dark:hover { background: #343835; }
-
-    /* KPI Grid */
+    .notice {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid #f0d7b5;
+      color: #7d4810;
+      font-size: 13px;
+    }
+    .notice.show { display: block; }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -164,24 +150,9 @@
       line-height: 1.1;
       margin: 10px 0 6px;
     }
-    .kpi-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* Main Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
     .card-head {
       display: flex;
       align-items: baseline;
@@ -191,78 +162,24 @@
     }
     .card-head h2 { font-size: 16px; font-weight: 700; }
     .card-head span { font-size: 12px; color: var(--subtle); }
-
-    /* Download Bars */
     .bar-list { display: flex; flex-direction: column; gap: 14px; }
-    .bar-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 6px;
-      font-size: 13px;
-    }
+    .bar-item-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 13px; }
     .bar-item-top strong { font-weight: 600; }
     .bar-item-top small { color: var(--subtle); font-size: 11px; margin-left: 6px; }
-    .bar-track {
-      height: 8px;
-      background: var(--surface-muted);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--coral);
-      border-radius: 999px;
-      transition: width 0.35s ease;
-      min-width: 0;
-    }
+    .bar-track { height: 8px; background: var(--surface-muted); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--coral); border-radius: 999px; transition: width 0.35s ease; min-width: 0; }
     .bar-fill.win { background: var(--ink); }
-
-    /* Chart */
-    .chart-wrap {
-      width: 100%;
-      height: 190px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
+    .chart-wrap { width: 100%; height: 190px; display: flex; flex-direction: column; justify-content: flex-end; }
     .chart-svg { width: 100%; height: 155px; display: block; overflow: visible; }
-    .chart-legend {
-      display: flex;
-      gap: 16px;
-      margin-top: 10px;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .legend-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      margin-right: 5px;
-    }
-
-    /* Key-Value Lists */
+    .chart-legend { display: flex; gap: 16px; margin-top: 10px; font-size: 11px; color: var(--muted); }
+    .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
     .kv-list { display: flex; flex-direction: column; gap: 9px; }
-    .kv-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #f0efe9;
-    }
+    .kv-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding-bottom: 8px; border-bottom: 1px solid #f0efe9; }
     .kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .kv-name { color: var(--ink); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 72%; }
     .kv-val { font-weight: 700; font-variant-numeric: tabular-nums; }
-
-    /* Tables & Feeds */
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th {
       text-align: left;
       font-size: 11px;
@@ -273,33 +190,14 @@
       padding: 8px 10px;
       border-bottom: 1px solid var(--line);
     }
-    td {
-      padding: 10px;
-      border-bottom: 1px solid #f0efe9;
-      vertical-align: middle;
-    }
+    td { padding: 10px; border-bottom: 1px solid #f0efe9; vertical-align: middle; }
     tr:last-child td { border-bottom: 0; }
-    .tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--surface-muted);
-      color: var(--ink);
-    }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--surface-muted); color: var(--ink); }
     .tag.dl { background: #fde9e6; color: #b73b2c; }
     .tag.pv { background: #eaf2fb; color: #245b94; }
     .tag.pl { background: #e8f5ee; color: #1b784e; }
     .tag.pr { background: #f3ecfc; color: #673ab7; }
-
-    .feed {
-      max-height: 360px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .feed { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
     .feed-item {
       display: flex;
       align-items: center;
@@ -317,7 +215,6 @@
     .feed-text small { color: var(--subtle); font-size: 11px; }
     .feed-time { color: var(--subtle); font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .empty { color: var(--subtle); font-size: 13px; padding: 18px 0; text-align: center; }
-
     @media (max-width: 980px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -335,7 +232,7 @@
         <div class="brand-dot">M</div>
         <div>
           <h1>Mousiké Live Telemetry</h1>
-          <p id="backendMeta">Backend: https://mousiketelemetry-backend.vercel.app</p>
+          <p id="backendMeta">Backend: https://mousike-telemetry-backend.vercel.app</p>
         </div>
       </div>
       <div class="controls">
@@ -346,11 +243,13 @@
       </div>
     </header>
 
+    <div class="notice" id="storageNotice"></div>
+
     <section class="kpi-grid" aria-label="Key telemetry metrics">
       <div class="card">
         <div class="kpi-label"><span>Currently Live</span><span style="color:var(--green)">● 35s window</span></div>
         <div class="kpi-value" id="kpiLive">0</div>
-        <div class="kpi-sub" id="kpiLiveSub">Active visitors on site right now</div>
+        <div class="kpi-sub">Active visitors on site right now</div>
       </div>
       <div class="card">
         <div class="kpi-label"><span>Download Clicks</span><span>All buttons</span></div>
@@ -358,7 +257,7 @@
         <div class="kpi-sub" id="kpiDownloadsSub">Android: 0 · Windows: 0</div>
       </div>
       <div class="card">
-        <div class="kpi-label"><span>Unique Visitors</span><span>Total session IDs</span></div>
+        <div class="kpi-label"><span>Unique Visitors</span><span>Total visitor IDs</span></div>
         <div class="kpi-value" id="kpiVisitors">0</div>
         <div class="kpi-sub" id="kpiViewsSub">0 total page views</div>
       </div>
@@ -398,24 +297,15 @@
 
     <section class="grid-3">
       <div class="card">
-        <div class="card-head">
-          <h2>Player &amp; Premier</h2>
-          <span>Engagement</span>
-        </div>
+        <div class="card-head"><h2>Player &amp; Premier</h2><span>Engagement</span></div>
         <div class="kv-list" id="engagementList"></div>
       </div>
       <div class="card">
-        <div class="card-head">
-          <h2>Top Mixes &amp; Themes</h2>
-          <span>Preferences</span>
-        </div>
+        <div class="card-head"><h2>Top Mixes &amp; Themes</h2><span>Preferences</span></div>
         <div class="kv-list" id="preferencesList"></div>
       </div>
       <div class="card">
-        <div class="card-head">
-          <h2>Audience</h2>
-          <span>Geo · Device · OS</span>
-        </div>
+        <div class="card-head"><h2>Audience</h2><span>Geo · Device · OS</span></div>
         <div class="kv-list" id="audienceList"></div>
       </div>
     </section>
@@ -459,9 +349,9 @@
   <script>
     (() => {
       'use strict';
-      const API_BASE = 'https://mousiketelemetry-backend.vercel.app';
-
+      const API_BASE = 'https://mousike-telemetry-backend.vercel.app';
       const $ = (id) => document.getElementById(id);
+
       const DOWNLOAD_TARGETS = [
         { key: 'hero_android', title: 'Hero — Download for Android', meta: 'v3.9.0 · ARM64 APK', cls: '' },
         { key: 'premier_android', title: 'Premier — Download Premier', meta: 'v1.7.0 · ARM64 APK', cls: '' },
@@ -511,10 +401,7 @@
 
       function renderChart(points) {
         const svg = $('activityChart');
-        if (!points || !points.length) {
-          svg.innerHTML = '';
-          return;
-        }
+        if (!points || !points.length) { svg.innerHTML = ''; return; }
         const W = 600, H = 155, padB = 18, plotH = H - padB;
         const maxY = Math.max(3, ...points.map((p) => Math.max(p.events || 0, p.views || 0, p.downloads || 0)));
         const barW = W / points.length;
@@ -538,10 +425,7 @@
 
       function renderKV(containerId, rows) {
         const el = $(containerId);
-        if (!rows.length) {
-          el.innerHTML = '<div class="empty">No data yet</div>';
-          return;
-        }
+        if (!rows.length) { el.innerHTML = '<div class="empty">No data yet</div>'; return; }
         el.innerHTML = rows.map(([k, v]) => `
           <div class="kv-row">
             <span class="kv-name">${esc(k)}</span>
@@ -559,10 +443,18 @@
       }
 
       function renderSummary(d) {
-        $('storagePill').textContent = 'Storage: ' + (d.storage_mode || 'memory');
+        $('storagePill').textContent = 'Storage: ' + (d.storage_mode || 'supabase');
         $('lastUpdated').textContent = 'Updated ' + new Date().toLocaleTimeString();
 
-        // KPIs
+        const notice = $('storageNotice');
+        if (d.storage_error) {
+          notice.className = 'notice show';
+          notice.textContent = 'Supabase setup note: ' + d.storage_error + ' (Make sure you ran supabase_schema.sql in Supabase SQL Editor.)';
+        } else {
+          notice.className = 'notice';
+          notice.textContent = '';
+        }
+
         $('kpiLive').textContent = d.live_visitors ?? 0;
         $('kpiDownloads').textContent = d.total_downloads ?? 0;
         const androidDl = (d.downloads_by_platform && d.downloads_by_platform.android) || 0;
@@ -577,11 +469,9 @@
         const pr = d.premier_stats || {};
         $('kpiEventsSub').textContent = `Plays: ${ps.plays || 0} · Likes: ${ps.likes || 0} · Premier copies: ${pr.copies || 0}`;
 
-        // Downloads & Chart
         renderDownloads(d.downloads_by_target || {}, d.total_downloads || 0);
         renderChart(d.timeseries || []);
 
-        // Engagement
         renderKV('engagementList', [
           ['Audio Preview Plays', ps.plays || 0],
           ['Preview Track Likes', ps.likes || 0],
@@ -591,19 +481,16 @@
           ['Premier APK Downloads', pr.downloads || 0],
         ]);
 
-        // Preferences
         const mixes = Object.entries((ps.top_mixes) || {}).slice(0, 3).map(([k, v]) => ['Mix: ' + k, v]);
         const themes = Object.entries((d.appearance_stats && d.appearance_stats.themes) || {}).slice(0, 3).map(([k, v]) => ['Theme: ' + k, v]);
         renderKV('preferencesList', [...mixes, ...themes]);
 
-        // Audience
         const aud = d.audience || {};
         const topCountry = Object.entries(aud.countries || {}).slice(0, 2).map(([k, v]) => ['Country: ' + k, v]);
         const topDev = Object.entries(aud.devices || {}).slice(0, 2).map(([k, v]) => ['Device: ' + k, v]);
         const topOs = Object.entries(aud.oses || {}).slice(0, 2).map(([k, v]) => ['OS: ' + k, v]);
         renderKV('audienceList', [...topCountry, ...topDev, ...topOs]);
 
-        // Active Sessions Table
         const sessions = d.active_sessions || [];
         $('liveTableCount').textContent = sessions.length + ' online';
         const tbody = $('liveVisitorsBody');
@@ -624,7 +511,6 @@
           }).join('');
         }
 
-        // Event Feed
         const events = d.recent_events || [];
         $('feedCount').textContent = events.length + ' recent';
         const feed = $('eventFeed');
@@ -670,9 +556,7 @@
             renderSummary(JSON.parse(e.data));
           } catch (_) {}
         });
-        es.onerror = () => {
-          setStatus('warn', 'Reconnecting…');
-        };
+        es.onerror = () => setStatus('warn', 'Reconnecting…');
       }
 
       $('refreshBtn').addEventListener('click', fetchSummary);
@@ -683,7 +567,6 @@
       });
 
       fetchSummary().then(() => connectSSE());
-      // Lightweight backup sync every 15s
       setInterval(fetchSummary, 15000);
     })();
   </script>
